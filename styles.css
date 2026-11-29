@@ -155,11 +155,11 @@ h1 .scribble { font-style: italic; }
 
 /* ---------- Keyboard divider ---------- */
 .keys {
-  height: 44px;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='44' viewBox='0 0 280 44'><g fill='%2316182b'><path d='M0 0h2v44H0zM40 0h2v44h-2zM80 0h2v44h-2zM120 0h2v44h-2zM160 0h2v44h-2zM200 0h2v44h-2zM240 0h2v44h-2z'/><rect x='28' y='0' width='24' height='26' rx='2'/><rect x='68' y='0' width='24' height='26' rx='2'/><rect x='148' y='0' width='24' height='26' rx='2'/><rect x='188' y='0' width='24' height='26' rx='2'/><rect x='228' y='0' width='24' height='26' rx='2'/></g></svg>") repeat-x 0 0 / 280px 44px;
-  border-top: var(--line);
-  border-bottom: var(--line);
-  background-color: var(--key);
+  height: 22px;
+  /* "round" rescales the tile to a whole number of octaves, so the strip always ends on a full key */
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='22' viewBox='0 0 280 22'><g fill='%2316182b' fill-opacity='.28'><path d='M0 0h1.5v22H0zM40 0h1.5v22h-1.5zM80 0h1.5v22h-1.5zM120 0h1.5v22h-1.5zM160 0h1.5v22h-1.5zM200 0h1.5v22h-1.5zM240 0h1.5v22h-1.5z'/><rect x='28' y='0' width='24' height='13' rx='1.5'/><rect x='68' y='0' width='24' height='13' rx='1.5'/><rect x='148' y='0' width='24' height='13' rx='1.5'/><rect x='188' y='0' width='24' height='13' rx='1.5'/><rect x='228' y='0' width='24' height='13' rx='1.5'/></g></svg>") round no-repeat 0 0 / auto 22px;
+  border-top: 1px solid rgba(22, 24, 43, .22);
+  border-bottom: 1px solid rgba(22, 24, 43, .22);
 }
 
 /* ---------- Sections ---------- */
@@ -199,7 +199,7 @@ h2 { font: 400 clamp(3rem, 8vw, 6rem)/1 var(--serif); letter-spacing: -0.035em; 
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 28px;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='28' viewBox='0 0 280 28'><g fill='%2316182b'><path d='M0 0h2v28H0zM40 0h2v28h-2zM80 0h2v28h-2zM120 0h2v28h-2zM160 0h2v28h-2zM200 0h2v28h-2zM240 0h2v28h-2z'/><rect x='28' y='0' width='24' height='16' rx='2'/><rect x='68' y='0' width='24' height='16' rx='2'/><rect x='148' y='0' width='24' height='16' rx='2'/><rect x='188' y='0' width='24' height='16' rx='2'/><rect x='228' y='0' width='24' height='16' rx='2'/></g></svg>") repeat-x 0 0 / 280px 28px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='28' viewBox='0 0 280 28'><g fill='%2316182b'><path d='M0 0h2v28H0zM40 0h2v28h-2zM80 0h2v28h-2zM120 0h2v28h-2zM160 0h2v28h-2zM200 0h2v28h-2zM240 0h2v28h-2z'/><rect x='28' y='0' width='24' height='16' rx='2'/><rect x='68' y='0' width='24' height='16' rx='2'/><rect x='148' y='0' width='24' height='16' rx='2'/><rect x='188' y='0' width='24' height='16' rx='2'/><rect x='228' y='0' width='24' height='16' rx='2'/></g></svg>") round no-repeat 0 0 / auto 28px;
   background-color: var(--key);
   border-top: var(--line);
 }

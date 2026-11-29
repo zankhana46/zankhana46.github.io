@@ -214,3 +214,5 @@ dd { margin: 0 0 0.75rem; }
 
 .elsewhere { margin-top: 3rem; max-width: 40rem; }
 .elsewhere h3:not(:first-child) { margin-top: 1.5rem; }
+
+.lede + .lede { margin-top: 1rem; }

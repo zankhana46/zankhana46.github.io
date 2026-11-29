@@ -114,7 +114,7 @@ p + p { margin-top: 1rem; }
 h1 {
   font: 400 clamp(2.5rem, 6vw, 4.75rem)/1.04 var(--serif);
   letter-spacing: -0.03em;
-  max-width: 18ch;
+  max-width: 20ch;
   text-wrap: balance;
 }
 h1 .scribble { font-style: italic; }

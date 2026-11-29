@@ -114,10 +114,11 @@ p + p { margin-top: 1rem; }
 h1 {
   font: 400 clamp(2.5rem, 6vw, 4.75rem)/1.04 var(--serif);
   letter-spacing: -0.03em;
-  max-width: 20ch;
+  max-width: 24ch;
   text-wrap: balance;
 }
-h1 .scribble { font-style: italic; }
+h1 em { font-style: italic; }
+.tagline { margin-top: 1.25rem; max-width: 46rem; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); line-height: 1.45; color: var(--muted); text-wrap: balance; }
 
 .hl {
   background: linear-gradient(transparent 52%, var(--c) 52% 94%, transparent 94%);

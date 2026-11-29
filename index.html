@@ -45,6 +45,11 @@
         <p>These days I'm drawn to what happens after training: inference engineering, or how to make models fast and cheap enough to actually use.</p>
         <p>Away from the keyboard, I write poetry and play piano.</p>
       </div>
+
+      <button type="button" class="reels-btn" data-open-reels hidden>
+        <span class="ring" aria-hidden="true"><span>▶</span></span>
+        Watch in reels
+      </button>
     </div>
   </section>
 
@@ -215,6 +220,89 @@
   </section>
 
 </main>
+
+<dialog id="reels" class="reels" aria-label="About Zankhana, as reels">
+  <div class="reel-frame" data-fg="light">
+    <div class="bars" aria-hidden="true"></div>
+
+    <header class="reel-head">
+      <span class="avatar" aria-hidden="true"><span>Z</span></span>
+      <p class="who"><strong>zankhana</strong><span>about me</span></p>
+      <button type="button" class="icon-btn" id="reel-pause" aria-label="Pause">❚❚</button>
+      <button type="button" class="icon-btn" id="reel-close" aria-label="Close reels">✕</button>
+    </header>
+
+    <div class="slides">
+
+      <section class="slide s-blue" data-fg="light" aria-label="Slide 1 of 7">
+        <span class="deco" aria-hidden="true">♪</span>
+        <p class="kicker">About me</p>
+        <h3>Hi, I'm Zankhana.</h3>
+        <p class="line">I build the model, the pipeline around it and the test that proves it works.</p>
+        <p class="hint" aria-hidden="true">tap or swipe up</p>
+      </section>
+
+      <section class="slide s-butter" data-fg="dark" aria-label="Slide 2 of 7">
+        <span class="deco" aria-hidden="true">’26</span>
+        <p class="kicker">School</p>
+        <h3>M.S. Data Science</h3>
+        <p class="line">Northeastern University, Khoury College. Class of '26, 4.00 GPA.</p>
+        <p class="small">Before that: B.Tech in Computer Science and Engineering at Vellore Institute of Technology.</p>
+      </section>
+
+      <section class="slide s-tomato" data-fg="dark" aria-label="Slide 3 of 7">
+        <p class="kicker">Lately</p>
+        <h3>ML co-op at Antares Therapeutics.</h3>
+        <p class="line">Predicting molecular properties for drug discovery.</p>
+        <p class="small">Earlier: data science at DeetsDigital and machine learning at Reliance Jio.</p>
+      </section>
+
+      <section class="slide s-blush" data-fg="dark" aria-label="Slide 4 of 7">
+        <p class="kicker">I build things, then measure them</p>
+        <ul class="stats">
+          <li><b>78.4%</b><span>LabLens, up from 26.1% untrained</span></li>
+          <li><b>95%</b><span>NOC Triage Copilot, top-1 root cause on synthetic incidents</span></li>
+          <li><b>4 of 25</b><span>SAR-MCP eval questions are traps it must decline</span></li>
+        </ul>
+        <p class="small">Yes, I list the caveats too.</p>
+        <button type="button" class="pill" data-goto="#projects">See the projects</button>
+      </section>
+
+      <section class="slide s-mint" data-fg="dark" aria-label="Slide 5 of 7">
+        <p class="kicker">Obsessed with</p>
+        <h3>What happens after training.</h3>
+        <p class="line">Inference engineering: making models fast and cheap enough to actually use.</p>
+      </section>
+
+      <section class="slide s-sky" data-fg="dark" aria-label="Slide 6 of 7">
+        <span class="deco" aria-hidden="true">♫</span>
+        <p class="kicker">Off the clock</p>
+        <h3>Poetry and piano.</h3>
+        <p class="line">I write poems and I play piano. There's a playable octave at the bottom of this page.</p>
+        <button type="button" class="pill" data-goto="piano">Take me to the piano</button>
+      </section>
+
+      <section class="slide s-ink" data-fg="light" aria-label="Slide 7 of 7">
+        <p class="kicker">Say hello</p>
+        <h3>Let's talk.</h3>
+        <p class="line"><a href="mailto:zankhana.mehta02@gmail.com">zankhana.mehta02@gmail.com</a></p>
+        <div class="pills">
+          <a class="pill" href="https://github.com/zankhana46">GitHub</a>
+          <a class="pill" href="https://www.linkedin.com/in/zankhana--mehta/">LinkedIn</a>
+          <button type="button" class="pill" data-replay>Replay ↺</button>
+          <button type="button" class="pill" data-goto="#top">See the full site</button>
+        </div>
+      </section>
+
+    </div>
+
+    <p class="counter" aria-hidden="true"></p>
+    <div class="reel-nav">
+      <button type="button" class="icon-btn" id="reel-prev" aria-label="Previous slide">↑</button>
+      <button type="button" class="icon-btn" id="reel-next" aria-label="Next slide">↓</button>
+    </div>
+  </div>
+</dialog>
 
 </body>
 </html>

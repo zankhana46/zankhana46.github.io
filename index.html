@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zankhana Mehta — Machine Learning</title>
+  <meta name="description" content="Zankhana Mehta is a data science graduate student at Northeastern University who builds machine learning systems, evaluation harnesses and the pipelines around them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="#top">Zankhana Mehta</a>
+  <nav aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="intro">
+    <h1>I build machine learning systems, and the evaluation that shows whether they work.</h1>
+    <p class="lede">
+      I'm finishing an M.S. in Data Science at Northeastern, and I recently completed a machine learning co-op at
+      Antares Therapeutics, where I worked on property prediction for drug discovery. My projects report what
+      failed along with what worked.
+    </p>
+    <p class="links">
+      <a href="mailto:zankhana.mehta04@gmail.com">Email</a>
+      <a href="https://github.com/zankhana46">GitHub</a>
+      <a href="https://www.linkedin.com/in/zankhana--mehta/">LinkedIn</a>
+    </p>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+
+    <article class="project">
+      <div class="meta">
+        <p class="num">01</p>
+        <p class="stack">Qwen2.5-VL, QLoRA, vLLM, MCP, Gradio</p>
+      </div>
+      <div class="body">
+        <h3><a href="https://github.com/zankhana46/lablens">LabLens</a></h3>
+        <p class="what">A 3B vision-language model fine-tuned on free GPUs to read drug-discovery figures: it turns a molecule drawing into SMILES and answers questions about dose-response plots.</p>
+        <p>
+          On 1,200 held-out plot questions, strict-format accuracy went from 26.1% for the untrained model to 78.4%.
+          Molecule-to-SMILES exact match went from 0.0% to 18.4% on synthetic drawings, but only 6.2% on real patent
+          drawings. Training used synthetic images only, so I report the real-drawing number next to the synthetic one.
+          The model is served with vLLM behind an MCP server with tracing and output guardrails, and measured with a
+          frozen golden set, a calibrated LLM judge and a CI regression gate.
+        </p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <p class="num">02</p>
+        <p class="stack">Python, RDKit, MCP, Parquet</p>
+      </div>
+      <div class="body">
+        <h3><a href="https://github.com/zankhana46/SAR-MCP">SAR-MCP</a></h3>
+        <p class="what">An MCP server that lets an LLM client answer structure-activity questions over your own assay data, locally and offline.</p>
+        <p>
+          Four tools: substructure search, matched molecular pairs, compound detail and dataset overview. Every number
+          comes back with its compound and assay id. Matched-pair deltas are only computed within a single assay,
+          because inter-assay noise is large enough to make cross-assay differences meaningless. Results are cached by
+          tool, arguments, data hash and code version. It ships with an independent brute-force re-derivation of the
+          matched pairs and 25 eval questions, four of them cross-assay traps the model should decline.
+        </p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <p class="num">03</p>
+        <p class="stack">LangGraph, Neo4j, ChromaDB, FastAPI, QLoRA</p>
+      </div>
+      <div class="body">
+        <h3><a href="https://github.com/zankhana46/noc-triage-copilot">NOC Triage Copilot</a></h3>
+        <p class="what">A multi-agent system that does root-cause analysis on telecom network alarm bursts, grounded in a topology graph and runbooks.</p>
+        <p>
+          A simulator generates 1,000 incidents on a 533-node network and records the true root cause of each, so every
+          metric is checked against known ground truth. On 40 test incidents the pipeline names the right root-cause
+          type first 95% of the time. Hybrid retrieval over runbooks reaches 100% recall at 5 (MRR 0.886 on 140
+          queries). An ablation shows that graph tools did not improve top-1 accuracy on this synthetic set. The
+          QLoRA fine-tune trained cleanly, but I never finished serving and benchmarking it, and the README says so.
+        </p>
+      </div>
+    </article>
+
+    <h3 class="subhead">More projects</h3>
+    <ul class="more">
+      <li>
+        <a href="https://datawizard-multiagent.streamlit.app/">DataWizard</a>
+        <span>A conversational agent that writes SQL, analyses CSVs, trains models and plots results from plain
+        English. Scored 77.1% execution accuracy on 140 stratified Spider questions. LangGraph, Streamlit.
+        <a href="https://github.com/zankhana46/AI-Powered-Data-Analysis-SQL-Agent-">Code</a></span>
+      </li>
+      <li>
+        <a href="https://github.com/zankhana46/ecommerce-graph-recommendation-engine">GraphRec</a>
+        <span>Recommender on a Neo4j graph of 75K Amazon products, 222K users and 540K interactions, with a
+        collaborative, content and trending cascade for cold-start users. Leave-one-out MRR is only about 0.014,
+        which the README ties to data sparsity. Neo4j, FastAPI, React.</span>
+      </li>
+      <li>
+        <a href="https://github.com/zankhana46/supply-chain-elt-pipeline">Supply Chain ELT</a>
+        <span>Batch pipeline that turns 180K order records into a star schema, with 21 dbt tests, Airflow
+        scheduling and CI. dbt, DuckDB, Airflow, Docker.</span>
+      </li>
+      <li>
+        <a href="https://github.com/zankhana46/Intelligent-Onboarding-Assistant">Intelligent Onboarding Assistant</a>
+        <span>Team project (five people). RAG over 1,000+ GitLab handbook pages with BM25 plus vector retrieval,
+        cross-encoder reranking and an Airflow, MLflow and DVC pipeline on GCP.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+
+    <article class="role">
+      <div class="when">
+        <p>Jan 2026 – Aug 2026</p>
+        <p>Boston, MA</p>
+      </div>
+      <div class="body">
+        <h3>Machine Learning Co-op, Antares Therapeutics</h3>
+        <ul>
+          <li>Benchmarked ChemProp and other graph neural networks for ADME property prediction, using linear mixed-effects models to account for project-level variance. Result: 12% R² improvement, and chemists could drop 30% of low-confidence candidates earlier in screening.</li>
+          <li>Built a hyperparameter optimization agent on AWS SageMaker using Bayesian search (W&amp;B Sweeps) across 20+ tracked experiments, cutting validation RMSE by 15%.</li>
+          <li>Owned the orchestration layer of a monthly retraining pipeline with IAM-scoped access, keeping predictions current for 200+ compounds across active programs.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role">
+      <div class="when">
+        <p>Mar 2024 – Jun 2024</p>
+        <p>Ahmedabad, India</p>
+      </div>
+      <div class="body">
+        <h3>Data Science Intern, DeetsDigital</h3>
+        <ul>
+          <li>Improved revenue forecast accuracy by 18% with ARIMA and Prophet models over 10,000+ loan accounts.</li>
+          <li>Raised high-risk transaction detection by 30% with an unsupervised pipeline (Isolation Forest, autoencoders), saving an estimated $50K in fraud losses.</li>
+          <li>Increased return on marketing investment by 20% using Power BI dashboards and A/B tests.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role">
+      <div class="when">
+        <p>Jun 2023 – Dec 2023</p>
+        <p>Mumbai, India</p>
+      </div>
+      <div class="body">
+        <h3>Machine Learning Intern, Reliance Jio</h3>
+        <ul>
+          <li>Built PySpark ETL pipelines over 1–5 PB of spatial network data, with PCA to produce model-ready features.</li>
+          <li>Fine-tuned a pretrained Inception v3 by transfer learning, reducing RSRP prediction error by 5 dBm.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+
+    <div class="about-grid">
+      <div class="about-block">
+        <h3>Education</h3>
+        <p><strong>M.S. Data Science</strong>, Northeastern University (Khoury College)<br>
+          Sep 2024 – Dec 2026 · GPA 4.00/4.00</p>
+        <p><strong>B.Tech Computer Science and Engineering</strong>, Vellore Institute of Technology<br>
+          2020 – 2024 · GPA 8.93/10</p>
+      </div>
+      <div class="about-block">
+        <h3>Tools</h3>
+        <dl>
+          <dt>Languages</dt><dd>Python, SQL, Java, Scala, R, Bash</dd>
+          <dt>ML</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face, LangGraph, Spark</dd>
+          <dt>Infrastructure</dt><dd>AWS (SageMaker, Bedrock, Lambda, S3), Docker, Airflow, MLflow, Neo4j, Snowflake</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p class="contact-line"><a href="mailto:zankhana.mehta04@gmail.com">zankhana.mehta04@gmail.com</a></p>
+    <p class="links">
+      <a href="https://github.com/zankhana46">GitHub</a>
+      <a href="https://www.linkedin.com/in/zankhana--mehta/">LinkedIn</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Zankhana Mehta · Boston, MA</p>
+</footer>
+
+</body>
+</html>

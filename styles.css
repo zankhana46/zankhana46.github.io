@@ -117,17 +117,7 @@ h1 {
   max-width: 17ch;
   text-wrap: balance;
 }
-h1 .scribble { font-style: italic; }
-
-.hl {
-  background: linear-gradient(transparent 52%, var(--c) 52% 94%, transparent 94%);
-  color: inherit;
-  padding-inline: 0.06em;
-  margin-inline: -0.06em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.hl-butter { --c: var(--butter); }
+h1 .hl-butter { --c: var(--butter); }
 .hl-blush { --c: var(--blush); }
 
 .scribble {

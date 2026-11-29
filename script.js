@@ -216,24 +216,34 @@
     syncPause();
   }
 
-  /* ---------- A one-octave piano ---------- */
+  /* ---------- A two-octave piano, C4 to C6 ---------- */
   const wrap = document.querySelector('.piano-wrap');
   const piano = document.getElementById('piano');
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!wrap || !piano || !AudioCtx) return;
 
+  // Computer keys, from C4 upward: the bottom row plays the lower octave, the top row the upper one.
+  const LETTERS = ['z', 's', 'x', 'd', 'c', 'v', 'g', 'b', 'h', 'n', 'j', 'm',
+                   'q', '2', 'w', '3', 'e', 'r', '5', 't', '6', 'y', '7', 'u', 'i'];
+  const PITCHES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const BLACK = [1, 3, 6, 8, 10];
+
   // name, frequency (Hz), computer key, is black, index of the white key it sits after
-  const NOTES = [
-    ['C4', 261.63, 'a', false], ['C#4', 277.18, 'w', true, 0],
-    ['D4', 293.63, 's', false], ['D#4', 311.13, 'e', true, 1],
-    ['E4', 329.63, 'd', false],
-    ['F4', 349.23, 'f', false], ['F#4', 369.99, 't', true, 3],
-    ['G4', 392.00, 'g', false], ['G#4', 415.30, 'y', true, 4],
-    ['A4', 440.00, 'h', false], ['A#4', 466.16, 'u', true, 5],
-    ['B4', 493.88, 'j', false],
-    ['C5', 523.25, 'k', false],
-  ];
-  const WHITE_COUNT = NOTES.filter((n) => !n[3]).length;
+  const NOTES = [];
+  let whites = 0;
+  LETTERS.forEach((letter, i) => {
+    const midi = 60 + i;
+    const black = BLACK.includes(i % 12);
+    if (!black) whites += 1;
+    NOTES.push([
+      PITCHES[i % 12] + (4 + Math.floor(i / 12)),
+      440 * Math.pow(2, (midi - 69) / 12),
+      letter,
+      black,
+      whites - 1,
+    ]);
+  });
+  const WHITE_COUNT = whites;
 
   let ctx = null;
   let master = null;
@@ -299,7 +309,8 @@
     b.textContent = letter.toUpperCase();
     b.setAttribute('aria-label', name.replace('#', ' sharp '));
     if (black) {
-      b.style.left = `calc(0.5rem + (100% - 1rem) * ${(after + 1) / WHITE_COUNT} - 3.5%)`;
+      b.style.width = `calc((100% - 1rem) * ${0.6 / WHITE_COUNT})`;
+      b.style.left = `calc(0.5rem + (100% - 1rem) * ${(after + 1 - 0.3) / WHITE_COUNT})`;
     }
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); press(name); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => release(name)));

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202611282142">
-  <script src="script.js?v=202611282142" defer></script>
+  <link rel="stylesheet" href="styles.css?v=202611282156">
+  <script src="script.js?v=202611282156" defer></script>
 </head>
 <body>
 
@@ -63,6 +63,21 @@
 
       <h3 class="subhead subhead-first">Featured projects</h3>
 
+      <article class="card card-butter reveal">
+        <div class="panel">
+          <p class="fig"><span class="num" data-to="95">95</span>%</p>
+          <p class="from">top-1 root cause</p>
+          <p class="cap">on 40 synthetic test incidents with planted ground truth</p>
+        </div>
+        <div class="content">
+          <p class="numeral">I.</p>
+          <h3><a href="https://github.com/zankhana46/noc-triage-copilot">NOC Triage Copilot</a></h3>
+          <ul class="chips"><li>LangGraph</li><li>Neo4j</li><li>ChromaDB</li><li>FastAPI</li><li>QLoRA</li></ul>
+          <p class="what">A multi-agent system that finds the root cause of a telecom alarm burst, grounded in a network topology graph and runbooks.</p>
+          <p>A simulator builds 1,000 incidents on a 533-node network and remembers the true cause of each, so every metric is checked against ground truth. Hybrid retrieval over the runbooks reaches 100% recall at 5.</p>
+        </div>
+      </article>
+
       <article class="card card-blue reveal">
         <div class="panel">
           <p class="fig"><span class="num" data-to="78.4" data-dec="1">78.4</span>%</p>
@@ -70,7 +85,7 @@
           <p class="cap">accuracy on 1,200 held-out dose-response questions</p>
         </div>
         <div class="content">
-          <p class="numeral">I.</p>
+          <p class="numeral">II.</p>
           <h3><a href="https://github.com/zankhana46/lablens">LabLens</a></h3>
           <ul class="chips"><li>Qwen2.5-VL</li><li>QLoRA</li><li>vLLM</li><li>MCP</li><li>Gradio</li></ul>
           <p class="what">A 3B vision-language model, fine-tuned on free GPUs, that reads drug-discovery figures: it turns a molecule drawing into SMILES and answers questions about dose-response plots.</p>
@@ -85,26 +100,11 @@
           <p class="cap">are cross-assay traps the model has to decline</p>
         </div>
         <div class="content">
-          <p class="numeral">II.</p>
+          <p class="numeral">III.</p>
           <h3><a href="https://github.com/zankhana46/SAR-MCP">SAR-MCP</a></h3>
           <ul class="chips"><li>Python</li><li>RDKit</li><li>MCP</li><li>Parquet</li></ul>
           <p class="what">An MCP server that lets an LLM client answer structure-activity questions over your own assay data, locally and offline.</p>
           <p>Four tools: substructure search, matched molecular pairs, compound detail and dataset overview. Every number comes back with its compound and assay id, and matched-pair deltas are only computed within one assay because inter-assay noise would make cross-assay differences meaningless. An independent brute-force re-derivation checks the matched pairs.</p>
-        </div>
-      </article>
-
-      <article class="card card-butter reveal">
-        <div class="panel">
-          <p class="fig"><span class="num" data-to="95">95</span>%</p>
-          <p class="from">top-1 root cause</p>
-          <p class="cap">on 40 synthetic test incidents with planted ground truth</p>
-        </div>
-        <div class="content">
-          <p class="numeral">III.</p>
-          <h3><a href="https://github.com/zankhana46/noc-triage-copilot">NOC Triage Copilot</a></h3>
-          <ul class="chips"><li>LangGraph</li><li>Neo4j</li><li>ChromaDB</li><li>FastAPI</li><li>QLoRA</li></ul>
-          <p class="what">A multi-agent system that finds the root cause of a telecom alarm burst, grounded in a network topology graph and runbooks.</p>
-          <p>A simulator builds 1,000 incidents on a 533-node network and remembers the true cause of each, so every metric is checked against ground truth. Hybrid retrieval over the runbooks reaches 100% recall at 5.</p>
         </div>
       </article>
 
@@ -288,8 +288,8 @@
       <section class="slide s-blush" data-fg="dark" aria-label="Slide 4 of 7">
         <p class="kicker">I build things, then measure them</p>
         <ul class="stats">
-          <li><b>78.4%</b><span>LabLens, up from 26.1% untrained</span></li>
           <li><b>95%</b><span>NOC Triage Copilot, top-1 root cause on synthetic incidents</span></li>
+          <li><b>78.4%</b><span>LabLens, up from 26.1% untrained</span></li>
           <li><b>4 of 25</b><span>SAR-MCP eval questions are traps it must decline</span></li>
         </ul>
         <button type="button" class="pill" data-goto="#projects">See the projects</button>

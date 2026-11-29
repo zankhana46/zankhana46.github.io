@@ -157,8 +157,8 @@ h1 em { font-style: italic; }
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(3.5rem, 8vw, 6rem); }
 
-.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-h2 { font: 400 clamp(3rem, 8vw, 6rem)/1 var(--serif); letter-spacing: -0.035em; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+h2 { font: 400 clamp(2rem, 5vw, 3.5rem)/1 var(--serif); letter-spacing: -0.03em; }
 .sec-head p { font: 400 0.875rem/1.4 var(--mono); color: var(--muted); margin: 0; }
 
 /* ---------- Project cards ---------- */
@@ -228,8 +228,8 @@ h2 { font: 400 clamp(3rem, 8vw, 6rem)/1 var(--serif); letter-spacing: -0.035em; 
 .content p:not(.numeral):not(.what) { color: var(--muted); max-width: 38rem; }
 
 /* ---------- More projects: tiles ---------- */
-.subhead { margin: 3rem 0 1.5rem; font: 400 clamp(1.75rem, 3.5vw, 2.5rem)/1.1 var(--serif); letter-spacing: -0.02em; }
-.subhead-first { margin: 0 0 1.5rem; padding-top: 0; border-top: 0; }
+.subhead { margin: 3rem 0 1.25rem; font: 400 clamp(1.375rem, 2.4vw, 1.75rem)/1.1 var(--serif); letter-spacing: -0.02em; }
+.subhead-first { margin: 0 0 1.25rem; padding-top: 0; border-top: 0; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .tile {
   display: flex;

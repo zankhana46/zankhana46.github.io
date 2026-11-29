@@ -65,7 +65,7 @@ p + p { margin-top: 1rem; }
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
-  padding: 0.7rem var(--pad);
+  padding: 0.7rem max(var(--pad), calc((100% - var(--wrap)) / 2 + var(--pad)));
   background: var(--paper);
   border-bottom: var(--line);
 }
@@ -156,7 +156,8 @@ h1 .scribble { font-style: italic; }
 }
 .sticker-bg { fill: var(--butter); stroke: var(--ink); stroke-width: 2; }
 .sticker-text { font: 500 15px var(--mono); letter-spacing: 0.04em; fill: var(--ink); }
-.sticker-note { font: 400 64px var(--serif); fill: var(--ink); }
+.sticker-note ellipse { fill: var(--ink); }
+.sticker-note path { stroke: var(--ink); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Keyboard divider ---------- */

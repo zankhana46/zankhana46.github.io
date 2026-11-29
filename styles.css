@@ -172,27 +172,27 @@ h2 { font: 400 clamp(3rem, 8vw, 6rem)/1 var(--serif); letter-spacing: -0.035em; 
 /* ---------- Project cards ---------- */
 .card {
   display: grid;
-  grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr);
+  grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
   background: var(--card);
   border: var(--line);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
   overflow: hidden;
-  margin-bottom: 2.75rem;
+  margin-bottom: 1.75rem;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
 
 .panel {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 2rem 1.75rem 3.25rem;
+  padding: 1.25rem 1.25rem 3rem;
   border-right: var(--line);
   background: var(--bg);
   color: var(--fg);
-  min-height: 18rem;
+  min-height: 11rem;
 }
 .panel::after {
   content: "";
@@ -208,17 +208,17 @@ h2 { font: 400 clamp(3rem, 8vw, 6rem)/1 var(--serif); letter-spacing: -0.035em; 
 .card-butter { --bg: var(--butter); --fg: var(--ink); }
 
 .fig {
-  font: 400 clamp(4.5rem, 9vw, 7rem)/0.9 var(--serif);
+  font: 400 clamp(2.75rem, 5vw, 3.75rem)/0.9 var(--serif);
   letter-spacing: -0.045em;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .fig small { font-size: 0.4em; letter-spacing: -0.01em; font-style: italic; }
-.from { margin-top: 1rem; font: 500 0.8125rem/1.4 var(--mono); }
-.cap { margin-top: 0.4rem; font: italic 400 1.0625rem/1.4 var(--serif); max-width: 16rem; }
+.from { margin-top: 0.75rem; font: 500 0.75rem/1.4 var(--mono); }
+.cap { margin-top: 0.3rem; font: italic 400 0.9375rem/1.4 var(--serif); max-width: 14rem; }
 
-.content { padding: clamp(1.5rem, 3.5vw, 2.5rem); }
+.content { padding: clamp(1.25rem, 2.5vw, 1.75rem); }
 .numeral { font: italic 400 1.125rem/1 var(--serif); color: var(--red-text); margin-bottom: 0.5rem; }
-.content h3 { font: 400 clamp(2rem, 4vw, 2.75rem)/1.05 var(--serif); letter-spacing: -0.02em; }
+.content h3 { font: 400 clamp(1.6rem, 3vw, 2rem)/1.1 var(--serif); letter-spacing: -0.02em; }
 .content h3 a { text-decoration: none; background: linear-gradient(var(--butter), var(--butter)) no-repeat 0 100% / 0 0.28em; transition: background-size .25s ease; }
 .content h3 a::after { content: " ↗"; font-size: 0.55em; }
 .content h3 a:hover { background-size: 100% 0.28em; }
@@ -232,33 +232,12 @@ h2 { font: 400 clamp(3rem, 8vw, 6rem)/1 var(--serif); letter-spacing: -0.035em; 
   background: var(--paper);
 }
 
-.what { margin-top: 1.5rem; font-size: 1.125rem; max-width: 38rem; }
-.content p:not(.numeral):not(.what):not(.caveat) { color: var(--muted); max-width: 38rem; }
-
-.caveat {
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1.5px dashed var(--ink);
-  border-radius: 12px;
-  background: var(--paper);
-  font: italic 400 1rem/1.5 var(--serif);
-  max-width: 38rem;
-}
-.caveat span {
-  display: inline-block;
-  margin-right: 0.4rem;
-  padding: 0.1rem 0.45rem;
-  background: var(--ink);
-  color: var(--butter);
-  border-radius: 4px;
-  font: 500 0.6875rem/1.4 var(--mono);
-  font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+.what { margin-top: 1rem; font-size: 1rem; max-width: 38rem; }
+.content p:not(.numeral):not(.what) { color: var(--muted); max-width: 38rem; }
 
 /* ---------- More projects: tiles ---------- */
-.subhead { margin: 4rem 0 1.5rem; font: 400 clamp(1.75rem, 3.5vw, 2.5rem)/1.1 var(--serif); letter-spacing: -0.02em; }
+.subhead { margin: 3rem 0 1.5rem; font: 400 clamp(1.75rem, 3.5vw, 2.5rem)/1.1 var(--serif); letter-spacing: -0.02em; }
+.subhead-first { margin: 0 0 1.5rem; padding-top: 0; border-top: 0; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .tile {
   display: flex;
@@ -405,7 +384,7 @@ h2 { font: 400 clamp(3rem, 8vw, 6rem)/1 var(--serif); letter-spacing: -0.035em; 
   .ledes { grid-template-columns: 1fr; gap: 1.5rem; }
   .ledes p { max-width: 36rem; }
   .card { grid-template-columns: 1fr; }
-  .panel { border-right: 0; border-bottom: var(--line); min-height: 0; padding-bottom: 3.5rem; }
+  .panel { border-right: 0; border-bottom: var(--line); min-height: 0; padding-bottom: 3rem; }
   .cap { max-width: 30rem; }
   .about-grid { grid-template-columns: 1fr; }
 }

@@ -59,8 +59,9 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="projects-h">Projects</h2>
-        <p>Three in depth, four more below.</p>
       </div>
+
+      <h3 class="subhead subhead-first">Featured projects</h3>
 
       <article class="card card-blue reveal">
         <div class="panel">
@@ -74,7 +75,6 @@
           <ul class="chips"><li>Qwen2.5-VL</li><li>QLoRA</li><li>vLLM</li><li>MCP</li><li>Gradio</li></ul>
           <p class="what">A 3B vision-language model, fine-tuned on free GPUs, that reads drug-discovery figures: it turns a molecule drawing into SMILES and answers questions about dose-response plots.</p>
           <p>Served with vLLM behind an MCP server with tracing and output guardrails, and measured with a frozen golden set, a calibrated LLM judge and a CI regression gate.</p>
-          <p class="caveat"><span>Caveat</span> Training used synthetic images only. Molecule-to-SMILES exact match is 18.4% on synthetic drawings and 6.2% on real patent drawings.</p>
         </div>
       </article>
 
@@ -90,7 +90,6 @@
           <ul class="chips"><li>Python</li><li>RDKit</li><li>MCP</li><li>Parquet</li></ul>
           <p class="what">An MCP server that lets an LLM client answer structure-activity questions over your own assay data, locally and offline.</p>
           <p>Four tools: substructure search, matched molecular pairs, compound detail and dataset overview. Every number comes back with its compound and assay id, and matched-pair deltas are only computed within one assay because inter-assay noise would make cross-assay differences meaningless. An independent brute-force re-derivation checks the matched pairs.</p>
-          <p class="caveat"><span>Caveat</span> Ring changes and multi-cut transformations are not found. The measured limits are in the report.</p>
         </div>
       </article>
 
@@ -106,7 +105,6 @@
           <ul class="chips"><li>LangGraph</li><li>Neo4j</li><li>ChromaDB</li><li>FastAPI</li><li>QLoRA</li></ul>
           <p class="what">A multi-agent system that finds the root cause of a telecom alarm burst, grounded in a network topology graph and runbooks.</p>
           <p>A simulator builds 1,000 incidents on a 533-node network and remembers the true cause of each, so every metric is checked against ground truth. Hybrid retrieval over the runbooks reaches 100% recall at 5.</p>
-          <p class="caveat"><span>Caveat</span> Graph tools did not improve top-1 accuracy on this synthetic set, and the QLoRA fine-tune was never served or benchmarked.</p>
         </div>
       </article>
 
@@ -264,7 +262,6 @@
           <li><b>95%</b><span>NOC Triage Copilot, top-1 root cause on synthetic incidents</span></li>
           <li><b>4 of 25</b><span>SAR-MCP eval questions are traps it must decline</span></li>
         </ul>
-        <p class="small">Yes, I list the caveats too.</p>
         <button type="button" class="pill" data-goto="#projects">See the projects</button>
       </section>
 

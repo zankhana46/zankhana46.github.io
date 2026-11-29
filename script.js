@@ -100,10 +100,10 @@
     const counter = dlg.querySelector('.counter');
     const pauseBtn = document.getElementById('reel-pause');
     const DUR = 7000;
-    const auto = !reduceMotion;
+    const auto = true; // reduced motion only changes the starting state: the reel opens paused and the viewer presses play
     let cur = 0;
     let holdTimer = null;
-    let userPaused = !auto;
+    let userPaused = reduceMotion;
 
     slides.forEach(() => {
       const i = document.createElement('i');
@@ -149,7 +149,7 @@
     });
 
     openers.forEach((b) => b.addEventListener('click', () => {
-      userPaused = !auto;
+      userPaused = reduceMotion;
       syncPause();
       dlg.showModal();
       show(0);
@@ -167,7 +167,7 @@
     frame.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a, button')) return;
       down = { x: e.clientX, y: e.clientY, t: performance.now() };
-      holdTimer = setTimeout(() => frame.classList.add('held'), 220);
+      holdTimer = setTimeout(() => frame.classList.add('held'), 500);
     });
     const endPress = (e, cancelled) => {
       clearTimeout(holdTimer);
@@ -178,7 +178,7 @@
       const dt = performance.now() - down.t;
       down = null;
       if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) { show(cur + (dy < 0 ? 1 : -1)); return; }
-      if (dt < 220 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      if (dt < 500 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
         const r = frame.getBoundingClientRect();
         show(cur + (e.clientX - r.left < r.width * 0.3 ? -1 : 1));
       }

@@ -30,7 +30,7 @@
     const tick = (now) => {
       const t = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = (to * eased).toFixed(dec);
+      el.textContent = (to * eased).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

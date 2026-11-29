@@ -9,94 +9,96 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
-<div class="layout">
+<header class="top">
+  <a class="brand" href="#top">Zankhana <em>Mehta</em></a>
+  <nav aria-label="Primary">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="staff" aria-hidden="true"><span class="note"></span></div>
+</header>
 
-  <aside class="side">
-    <a class="name" href="#top">Zankhana <em>Mehta</em></a>
+<main id="top">
 
-    <nav aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <section class="hero">
+    <div class="wrap">
+      <svg class="sticker" viewBox="0 0 200 200" role="img" aria-label="Data science, machine learning, inference">
+        <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="97" class="sticker-bg"/>
+        <text class="sticker-text"><textPath href="#ring" textLength="440" lengthAdjust="spacing">DATA SCIENCE · MACHINE LEARNING · INFERENCE · </textPath></text>
+        <text x="100" y="124" text-anchor="middle" class="sticker-note">♪</text>
+      </svg>
 
-    <div class="side-foot">
-      <p class="links">
-        <a href="mailto:zankhana.mehta02@gmail.com">Email</a>
-        <a href="https://github.com/zankhana46">GitHub</a>
-        <a href="https://www.linkedin.com/in/zankhana--mehta/">LinkedIn</a>
-      </p>
-      <p class="where">Boston, MA</p>
+      <p class="eyebrow">Hi, I'm Zankhana.</p>
+      <h1>I build <mark class="hl hl-butter">the model</mark>, <mark class="hl hl-blush">the pipeline</mark> around it and <span class="scribble">the test that proves it works.</span></h1>
+
+      <div class="ledes">
+        <p>I have an M.S. in Data Science from Northeastern ('26) and recently completed a machine learning co-op at Antares Therapeutics, predicting molecular properties for drug discovery.</p>
+        <p>These days I'm drawn to what happens after training: inference engineering, or how to make models fast and cheap enough to actually use.</p>
+        <p>Away from the keyboard, I write poetry and play piano.</p>
+      </div>
     </div>
-  </aside>
+  </section>
 
-  <main id="top">
+  <div class="keys" aria-hidden="true"></div>
 
-    <section class="intro">
-      <h1>Hi, I'm Zankhana. I build the model, the pipeline around it and <span class="scribble">the test that proves it works.</span></h1>
-      <p class="lede">
-        I have an M.S. in Data Science from Northeastern ('26) and recently completed a machine learning co-op at
-        Antares Therapeutics, predicting molecular properties for drug discovery.
-      </p>
-      <p class="lede">
-        These days I'm drawn to what happens after training: inference engineering, or how to make models fast and
-        cheap enough to actually use.
-      </p>
-      <p class="lede">Away from the keyboard, I write poetry and play piano.</p>
-    </section>
+  <section id="projects" class="section" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="projects-h">Projects</h2>
+        <p>Three in depth, four more below.</p>
+      </div>
 
-    <section id="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h">Projects</h2>
-
-      <article class="project reveal">
-        <aside class="margin" aria-label="Headline result">
-          <p class="fig">78.4%</p>
-          <p class="from">from 26.1% untrained</p>
+      <article class="card card-blue reveal">
+        <div class="panel">
+          <p class="fig"><span class="num" data-to="78.4" data-dec="1">78.4</span>%</p>
+          <p class="from">up from 26.1% untrained</p>
           <p class="cap">accuracy on 1,200 held-out dose-response questions</p>
-        </aside>
-        <div class="body">
+        </div>
+        <div class="content">
           <p class="numeral">I.</p>
           <h3><a href="https://github.com/zankhana46/lablens">LabLens</a></h3>
-          <p class="stack">Qwen2.5-VL · QLoRA · vLLM · MCP · Gradio</p>
+          <ul class="chips"><li>Qwen2.5-VL</li><li>QLoRA</li><li>vLLM</li><li>MCP</li><li>Gradio</li></ul>
           <p class="what">A 3B vision-language model, fine-tuned on free GPUs, that reads drug-discovery figures: it turns a molecule drawing into SMILES and answers questions about dose-response plots.</p>
           <p>Served with vLLM behind an MCP server with tracing and output guardrails, and measured with a frozen golden set, a calibrated LLM judge and a CI regression gate.</p>
           <p class="caveat"><span>Caveat</span> Training used synthetic images only. Molecule-to-SMILES exact match is 18.4% on synthetic drawings and 6.2% on real patent drawings.</p>
         </div>
       </article>
 
-      <article class="project reveal">
-        <aside class="margin" aria-label="Headline result">
-          <p class="fig">4 of 25</p>
+      <article class="card card-tomato reveal">
+        <div class="panel">
+          <p class="fig"><span class="num" data-to="4">4</span><small> of 25</small></p>
           <p class="from">eval questions</p>
           <p class="cap">are cross-assay traps the model has to decline</p>
-        </aside>
-        <div class="body">
+        </div>
+        <div class="content">
           <p class="numeral">II.</p>
           <h3><a href="https://github.com/zankhana46/SAR-MCP">SAR-MCP</a></h3>
-          <p class="stack">Python · RDKit · MCP · Parquet</p>
+          <ul class="chips"><li>Python</li><li>RDKit</li><li>MCP</li><li>Parquet</li></ul>
           <p class="what">An MCP server that lets an LLM client answer structure-activity questions over your own assay data, locally and offline.</p>
           <p>Four tools: substructure search, matched molecular pairs, compound detail and dataset overview. Every number comes back with its compound and assay id, and matched-pair deltas are only computed within one assay because inter-assay noise would make cross-assay differences meaningless. An independent brute-force re-derivation checks the matched pairs.</p>
           <p class="caveat"><span>Caveat</span> Ring changes and multi-cut transformations are not found. The measured limits are in the report.</p>
         </div>
       </article>
 
-      <article class="project reveal">
-        <aside class="margin" aria-label="Headline result">
-          <p class="fig">95%</p>
+      <article class="card card-butter reveal">
+        <div class="panel">
+          <p class="fig"><span class="num" data-to="95">95</span>%</p>
           <p class="from">top-1 root cause</p>
           <p class="cap">on 40 synthetic test incidents with planted ground truth</p>
-        </aside>
-        <div class="body">
+        </div>
+        <div class="content">
           <p class="numeral">III.</p>
           <h3><a href="https://github.com/zankhana46/noc-triage-copilot">NOC Triage Copilot</a></h3>
-          <p class="stack">LangGraph · Neo4j · ChromaDB · FastAPI · QLoRA</p>
+          <ul class="chips"><li>LangGraph</li><li>Neo4j</li><li>ChromaDB</li><li>FastAPI</li><li>QLoRA</li></ul>
           <p class="what">A multi-agent system that finds the root cause of a telecom alarm burst, grounded in a network topology graph and runbooks.</p>
           <p>A simulator builds 1,000 incidents on a 533-node network and remembers the true cause of each, so every metric is checked against ground truth. Hybrid retrieval over the runbooks reaches 100% recall at 5.</p>
           <p class="caveat"><span>Caveat</span> Graph tools did not improve top-1 accuracy on this synthetic set, and the QLoRA fine-tune was never served or benchmarked.</p>
@@ -104,84 +106,97 @@
       </article>
 
       <h3 class="subhead">More projects</h3>
-      <ul class="more">
-        <li class="reveal">
-          <a href="https://datawizard-multiagent.streamlit.app/">DataWizard</a>
-          <span>A conversational agent that writes SQL, analyses CSVs, trains models and plots results from plain
-          English. 77.1% execution accuracy on 140 stratified Spider questions. LangGraph, Streamlit.
-          <a href="https://github.com/zankhana46/AI-Powered-Data-Analysis-SQL-Agent-">Code</a></span>
-        </li>
-        <li class="reveal">
-          <a href="https://github.com/zankhana46/ecommerce-graph-recommendation-engine">GraphRec</a>
-          <span>Recommender on a Neo4j graph of 75K Amazon products, 222K users and 540K interactions, with a
-          collaborative, content and trending cascade for cold-start users. Leave-one-out MRR is only about 0.014,
-          which the README ties to data sparsity. Neo4j, FastAPI, React.</span>
-        </li>
-        <li class="reveal">
-          <a href="https://github.com/zankhana46/supply-chain-elt-pipeline">Supply Chain ELT</a>
-          <span>Batch pipeline that turns 180K order records into a star schema, with 21 dbt tests, Airflow
-          scheduling and CI. dbt, DuckDB, Airflow, Docker.</span>
-        </li>
-        <li class="reveal">
-          <a href="https://github.com/zankhana46/Intelligent-Onboarding-Assistant">Intelligent Onboarding Assistant</a>
-          <span>Team project (five people). RAG over 1,000+ GitLab handbook pages with BM25 plus vector retrieval,
-          cross-encoder reranking and an Airflow, MLflow and DVC pipeline on GCP.</span>
-        </li>
-      </ul>
-    </section>
+      <div class="tiles">
+        <article class="tile tile-sky reveal">
+          <h4><a href="https://datawizard-multiagent.streamlit.app/">DataWizard</a></h4>
+          <p>A conversational agent that writes SQL, analyses CSVs, trains models and plots results from plain English. 77.1% execution accuracy on 140 stratified Spider questions.</p>
+          <p class="tile-foot">LangGraph · Streamlit · <a href="https://github.com/zankhana46/AI-Powered-Data-Analysis-SQL-Agent-">Code</a></p>
+        </article>
+        <article class="tile tile-blush reveal">
+          <h4><a href="https://github.com/zankhana46/ecommerce-graph-recommendation-engine">GraphRec</a></h4>
+          <p>Recommender on a Neo4j graph of 75K Amazon products, 222K users and 540K interactions, with a collaborative, content and trending cascade for cold-start users. Leave-one-out MRR is only about 0.014, which the README ties to data sparsity.</p>
+          <p class="tile-foot">Neo4j · FastAPI · React</p>
+        </article>
+        <article class="tile tile-mint reveal">
+          <h4><a href="https://github.com/zankhana46/supply-chain-elt-pipeline">Supply Chain ELT</a></h4>
+          <p>Batch pipeline that turns 180K order records into a star schema, with 21 dbt tests, Airflow scheduling and CI.</p>
+          <p class="tile-foot">dbt · DuckDB · Airflow · Docker</p>
+        </article>
+        <article class="tile tile-butter reveal">
+          <h4><a href="https://github.com/zankhana46/Intelligent-Onboarding-Assistant">Intelligent Onboarding Assistant</a></h4>
+          <p>Team project (five people). RAG over 1,000+ GitLab handbook pages with BM25 plus vector retrieval, cross-encoder reranking and an Airflow, MLflow and DVC pipeline on GCP.</p>
+          <p class="tile-foot">RAG · Airflow · MLflow · GCP</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section id="experience" aria-labelledby="exp-h">
-      <h2 id="exp-h">Experience</h2>
+  <div class="keys" aria-hidden="true"></div>
 
-      <article class="role reveal">
-        <p class="when">Jan 2026 – Aug 2026 <span>Boston, MA</span></p>
-        <div>
-          <h3>Machine Learning Co-op</h3>
-          <p class="org">Antares Therapeutics</p>
-        </div>
-      </article>
+  <section id="experience" class="section" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="exp-h">Experience</h2>
+      </div>
 
-      <article class="role reveal">
-        <p class="when">Mar 2024 – Jun 2024 <span>Ahmedabad, India</span></p>
-        <div>
-          <h3>Data Science Intern</h3>
-          <p class="org">DeetsDigital</p>
-        </div>
-      </article>
+      <div class="roles">
+        <article class="role reveal">
+          <p class="when">Jan 2026 – Aug 2026<span>Boston, MA</span></p>
+          <div>
+            <h3>Machine Learning Co-op</h3>
+            <p class="org">Antares Therapeutics</p>
+          </div>
+        </article>
+        <article class="role reveal">
+          <p class="when">Mar 2024 – Jun 2024<span>Ahmedabad, India</span></p>
+          <div>
+            <h3>Data Science Intern</h3>
+            <p class="org">DeetsDigital</p>
+          </div>
+        </article>
+        <article class="role reveal">
+          <p class="when">Jun 2023 – Dec 2023<span>Mumbai, India</span></p>
+          <div>
+            <h3>Machine Learning Intern</h3>
+            <p class="org">Reliance Jio</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <article class="role reveal">
-        <p class="when">Jun 2023 – Dec 2023 <span>Mumbai, India</span></p>
-        <div>
-          <h3>Machine Learning Intern</h3>
-          <p class="org">Reliance Jio</p>
-        </div>
-      </article>
-    </section>
+  <div class="keys" aria-hidden="true"></div>
 
-    <section id="about" aria-labelledby="about-h">
-      <h2 id="about-h">About</h2>
+  <section id="about" class="section" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="about-h">About</h2>
+      </div>
 
-      <div class="about-grid reveal">
-        <div class="about-block">
+      <div class="about-grid">
+        <div class="about-card about-sky reveal">
           <h3>Education</h3>
           <p><strong>M.S. Data Science</strong><br>Northeastern University, Khoury College<br>
             Sep 2024 – Dec 2026 · GPA 4.00/4.00</p>
           <p><strong>B.Tech Computer Science and Engineering</strong><br>Vellore Institute of Technology<br>
             2020 – 2024 · GPA 8.93/10</p>
         </div>
-        <div class="about-block">
+        <div class="about-card about-mint reveal">
           <h3>Tools</h3>
-          <dl>
-            <dt>Languages</dt><dd>Python, SQL, Java, Scala, R, Bash</dd>
-            <dt>ML</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face, LangGraph, Spark</dd>
-            <dt>Infrastructure</dt><dd>AWS (SageMaker, Bedrock, Lambda, S3), Docker, Airflow, MLflow, Neo4j, Snowflake</dd>
-          </dl>
+          <p class="tool-label">Languages</p>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>Java</li><li>Scala</li><li>R</li><li>Bash</li></ul>
+          <p class="tool-label">ML</p>
+          <ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>Hugging Face</li><li>LangGraph</li><li>Spark</li></ul>
+          <p class="tool-label">Infrastructure</p>
+          <ul class="chips"><li>AWS (SageMaker, Bedrock, Lambda, S3)</li><li>Docker</li><li>Airflow</li><li>MLflow</li><li>Neo4j</li><li>Snowflake</li></ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Say hello</h2>
       <p class="contact-line"><a href="mailto:zankhana.mehta02@gmail.com">zankhana.mehta02@gmail.com</a></p>
       <p class="links">
         <a href="https://github.com/zankhana46">GitHub</a>
@@ -192,14 +207,14 @@
         <div class="piano" id="piano" role="group" aria-label="One-octave piano keyboard"></div>
         <figcaption>Thirteen keys, one octave. Tap, click, or use A to K on your keyboard.</figcaption>
       </figure>
-    </section>
 
-    <footer class="site-footer">
-      <p>Zankhana Mehta · Boston, MA</p>
-    </footer>
+      <footer class="site-footer">
+        <p>Zankhana Mehta · Boston, MA</p>
+      </footer>
+    </div>
+  </section>
 
-  </main>
-</div>
+</main>
 
 </body>
 </html>

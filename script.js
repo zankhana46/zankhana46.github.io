@@ -2,10 +2,11 @@
   'use strict';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasIO = 'IntersectionObserver' in window;
 
   /* ---------- Reveal sections as they scroll in ---------- */
   const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  if (hasIO && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -19,13 +20,37 @@
     revealEls.forEach((el) => el.classList.add('in'));
   }
 
+  /* ---------- Count the headline numbers up once, when they appear ---------- */
+  const nums = document.querySelectorAll('.num[data-to]');
+  const countUp = (el) => {
+    const to = parseFloat(el.dataset.to);
+    const dec = parseInt(el.dataset.dec || '0', 10);
+    const start = performance.now();
+    const dur = 1100;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (to * eased).toFixed(dec);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (hasIO && !reduceMotion) {
+    const numIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { countUp(e.target); numIO.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    nums.forEach((n) => numIO.observe(n));
+  }
+
   /* ---------- Mark the current section in the nav ---------- */
-  const links = [...document.querySelectorAll('.side nav a')];
+  const links = [...document.querySelectorAll('.top nav a')];
   const targets = links
     .map((a) => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
 
-  if ('IntersectionObserver' in window && targets.length) {
+  if (hasIO && targets.length) {
     const visible = new Map();
     const setCurrent = () => {
       let current = null;
@@ -48,13 +73,28 @@
     targets.forEach((t) => navIO.observe(t));
   }
 
+  /* ---------- A note travels along the staff as you scroll ---------- */
+  const root = document.documentElement;
+  let ticking = false;
+  const setProgress = () => {
+    const max = root.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    root.style.setProperty('--p', p.toFixed(4));
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(setProgress); }
+  }, { passive: true });
+  window.addEventListener('resize', setProgress);
+  setProgress();
+
   /* ---------- A one-octave piano ---------- */
   const wrap = document.querySelector('.piano-wrap');
   const piano = document.getElementById('piano');
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!wrap || !piano || !AudioCtx) return;
 
-  // name, frequency (Hz), computer key, is black, white-key index it sits after
+  // name, frequency (Hz), computer key, is black, index of the white key it sits after
   const NOTES = [
     ['C4', 261.63, 'a', false], ['C#4', 277.18, 'w', true, 0],
     ['D4', 293.63, 's', false], ['D#4', 311.13, 'e', true, 1],
@@ -124,7 +164,6 @@
     if (el) el.classList.remove('down');
   };
 
-  let whiteIndex = 0;
   NOTES.forEach(([name, , letter, black, after]) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -133,8 +172,6 @@
     b.setAttribute('aria-label', name.replace('#', ' sharp '));
     if (black) {
       b.style.left = `calc(0.5rem + (100% - 1rem) * ${(after + 1) / WHITE_COUNT} - 3.5%)`;
-    } else {
-      whiteIndex += 1;
     }
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); press(name); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => release(name)));
@@ -153,7 +190,7 @@
   // Computer-keyboard play, only while the piano is on screen so it never hijacks typing elsewhere.
   const byLetter = new Map(NOTES.map((n) => [n[2], n[0]]));
   let onScreen = false;
-  if ('IntersectionObserver' in window) {
+  if (hasIO) {
     new IntersectionObserver((entries) => {
       onScreen = entries[0].isIntersecting;
     }, { threshold: 0.3 }).observe(wrap);

@@ -117,15 +117,18 @@ h1 {
   max-width: 17ch;
   text-wrap: balance;
 }
-h1 .hl-butter { --c: var(--butter); }
-.hl-blush { --c: var(--blush); }
+h1 .scribble { font-style: italic; }
 
-.scribble {
-  padding-bottom: 0.08em;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='8' viewBox='0 0 28 8'><path d='M0 4 Q3.5 0 7 4 T14 4 T21 4 T28 4' fill='none' stroke='%23ff5436' stroke-width='2.2' stroke-linecap='round'/></svg>") repeat-x 0 100% / 28px 8px;
+.hl {
+  background: linear-gradient(transparent 52%, var(--c) 52% 94%, transparent 94%);
+  color: inherit;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+.hl-butter { --c: var(--butter); }
+.hl-blush { --c: var(--blush); }
 
 .ledes {
   display: grid;

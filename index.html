@@ -108,7 +108,7 @@
           <h3><a href="https://github.com/zankhana46/noc-triage-copilot">NOC Triage Copilot</a></h3>
           <ul class="chips"><li>LangGraph</li><li>Neo4j</li><li>ChromaDB</li><li>FastAPI</li><li>QLoRA</li></ul>
           <p class="what">A multi-agent system that finds the root cause of a telecom alarm burst, grounded in a network topology graph and runbooks.</p>
-          <p>A simulator builds 1,000 incidents on a 533-node network and remembers the true cause of each, so every metric is checked against ground truth. It names the failing node on all 40 test incidents, against 45% for a topology-only heuristic, and hybrid retrieval over the runbooks reaches 100% recall at 5. A QLoRA fine-tune of Qwen3-8B is trained; serving it is still pending.</p>
+          <p>A simulator builds 1,000 incidents on a 533-node network and remembers the true cause of each, so every metric is checked against ground truth. It names the exact failing node on 40 of 40 test incidents, versus 18 of 40 for a topology-only heuristic, and ranks the right runbook first for 112 of 140 queries. A QLoRA fine-tune of Qwen3-8B is trained; serving it is still pending.</p>
         </div>
       </article>
 
